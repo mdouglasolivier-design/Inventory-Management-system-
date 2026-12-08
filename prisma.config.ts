@@ -5,6 +5,12 @@ import { defineConfig } from "prisma/config";
 
 dotenv.config({ path: [".env.local", ".env"] });
 
+const migrationUrl = process.env["DATABASE_URL_UNPOOLED"] ?? process.env["DATABASE_URL"];
+
+if (!migrationUrl) {
+  throw new Error("Set DATABASE_URL_UNPOOLED (preferred) or DATABASE_URL before running Prisma CLI commands.");
+}
+
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
@@ -12,6 +18,6 @@ export default defineConfig({
     seed: "tsx prisma/seed.ts",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: migrationUrl,
   },
 });

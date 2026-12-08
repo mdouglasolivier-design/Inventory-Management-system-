@@ -131,7 +131,7 @@ export function InventoryClient({
         </TabsContent>
         <TabsContent value="in" className="mt-4">
           <div className={`section-amber overflow-hidden ${isMobile ? "p-3" : "p-5"}`}><table className={`w-full text-sm ${isMobile ? "" : "text-sm"}`}><thead><tr className="bg-gray-50 border-b border-gray-200"><th className={`${isMobile ? "p-2.5" : "p-4"} text-left`}>{t.inventory.code}</th><th className={`${isMobile ? "p-2.5" : "p-4"} text-left`}>{t.inventory.date}</th><th className={`${isMobile ? "p-2.5" : "p-4"} text-left`}>{t.inventory.supplier}</th><th className={`${isMobile ? "p-2.5" : "p-4"} text-center`}>{t.inventory.items}</th><th className={`${isMobile ? "p-2.5" : "p-4"} text-right`}>{t.inventory.totalAmount}</th><th className={`${isMobile ? "p-2.5" : "p-4"} text-left`}>{t.inventory.staff}</th></tr></thead>
-            <tbody>{stockIns.map(si => (<tr key={si.id} className="border-b border-gray-100 hover:bg-amber-50/30"><td className={`${isMobile ? "p-2.5" : "p-4"} font-mono text-xs text-amber-700 font-semibold`}>{si.code}</td><td className={`${isMobile ? "p-2.5" : "p-4"} font-semibold text-xs`}>{new Date(si.createdAt).toLocaleDateString("en-US")}</td><td className={`${isMobile ? "p-2.5" : "p-4"} text-xs`}>{si.supplier || "—"}</td><td className={`${isMobile ? "p-2.5" : "p-4"} text-center text-xs`}>{si.items.length}</td><td className={`${isMobile ? "p-2.5" : "p-4"} text-right font-mono font-bold text-xs`}>{fmt(si.totalAmount)}đ</td><td className={`${isMobile ? "p-2.5" : "p-4"} text-xs`}>{si.user.name}</td></tr>))}</tbody></table>
+            <tbody>{stockIns.map(si => (<tr key={si.id} className="border-b border-gray-100 hover:bg-amber-50/30"><td className={`${isMobile ? "p-2.5" : "p-4"} font-mono text-xs text-amber-700 font-semibold`}>{si.code}</td><td className={`${isMobile ? "p-2.5" : "p-4"} font-semibold text-xs`}>{new Date(si.createdAt).toLocaleDateString("en-US")}</td><td className={`${isMobile ? "p-2.5" : "p-4"} text-xs`}>{si.supplier || "—"}</td><td className={`${isMobile ? "p-2.5" : "p-4"} text-center text-xs`}>{si.items.length}</td><td className={`${isMobile ? "p-2.5" : "p-4"} text-right font-mono font-bold text-xs`}>{fmt(si.totalAmount)} Rwf</td><td className={`${isMobile ? "p-2.5" : "p-4"} text-xs`}>{si.user.name}</td></tr>))}</tbody></table>
             {stockIns.length === 0 && <p className="text-center text-gray-400 py-12">{t.reports.noData} {t.inventory.noStockIns}</p>}</div>
         </TabsContent>
         <TabsContent value="out" className="mt-4">
@@ -333,7 +333,7 @@ function StockInPanel({
                   <th className="text-left p-3 font-semibold text-gray-600">{t.inventory.ingredient}</th>
                   <th className="text-left p-3 w-24 text-gray-400 text-xs">{t.inventory.unit}</th>
                   <th className="text-left p-3 w-36 font-semibold text-gray-600">{t.inventory.quantity}</th>
-                  <th className="text-left p-3 w-40 font-semibold text-gray-600">{t.inventory.unitPrice} (đ)</th>
+                  <th className="text-left p-3 w-40 font-semibold text-gray-600">{t.inventory.unitPrice} (Rwf)</th>
                   <th className="text-right p-3 w-36 font-semibold text-gray-600">{t.inventory.totalPrice}</th>
                   <th className="text-center p-3 pr-4 w-16"></th>
                 </tr>
@@ -430,7 +430,7 @@ function StockInPanel({
             </div>
             <div className={`${isMobile ? "text-base" : "text-lg"}`}>
               <span className={`text-gray-500 ${isMobile ? "text-xs" : "text-sm"}`}>{t.inventory.totalAmount}:</span>
-              <span className="ml-2 font-bold text-amber-600">{fmt(total)}đ</span>
+              <span className="ml-2 font-bold text-amber-600">{fmt(total)} Rwf</span>
             </div>
           </div>
           <div className="flex gap-2">

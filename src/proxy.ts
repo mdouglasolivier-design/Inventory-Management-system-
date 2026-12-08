@@ -14,7 +14,12 @@ export default auth((req) => {
   const { pathname } = req.nextUrl;
 
   // Allow public routes
-  if (pathname.startsWith("/login") || pathname.startsWith("/api/auth") || pathname.startsWith("/_next")) {
+  if (
+    pathname.startsWith("/login")
+    || pathname.startsWith("/signup")
+    || pathname.startsWith("/api/auth")
+    || pathname.startsWith("/_next")
+  ) {
     return NextResponse.next();
   }
 

@@ -210,7 +210,7 @@ export function ProductsManager({
                   <Coffee className="h-4 w-4 text-gray-400" /> {p.name} {!p.isAvailable && <Badge variant="secondary">{t.settings.inactive}</Badge>}
                 </td>
                 <td className="px-4 py-3"><Badge variant="outline">{p.category?.name}</Badge></td>
-                <td className="px-4 py-3 font-mono text-sm">{fmtPrice(p.price)} ₫</td>
+                <td className="px-4 py-3 font-mono text-sm">{fmtPrice(p.price)} Rwf</td>
                 <td className="px-4 py-3">{p.vat?.name} ({(p.vat?.rate ?? 0) * 100}%)</td>
                 <td className="px-4 py-3">{p.exciseTax ? `${p.exciseTax.name} (${p.exciseTax.rate * 100}%)` : "—"}</td>
                 <td className="px-4 py-3">{p.unit?.name}</td>
@@ -253,8 +253,8 @@ export function ProductsManager({
               <div className="space-y-1"><Label>Slug</Label><Input value={form.slug} onChange={e => setForm(f => ({ ...f, slug: e.target.value }))} /></div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1"><Label>{t.settings.price} (₫)</Label><Input type="number" value={form.price} onChange={e => setForm(f => ({ ...f, price: e.target.value }))} /></div>
-              <div className="space-y-1"><Label>{t.settings.cost} (₫)</Label><Input type="number" value={form.costPrice} onChange={e => setForm(f => ({ ...f, costPrice: e.target.value }))} /></div>
+              <div className="space-y-1"><Label>{t.settings.price} (Rwf)</Label><Input type="number" value={form.price} onChange={e => setForm(f => ({ ...f, price: e.target.value }))} /></div>
+              <div className="space-y-1"><Label>{t.settings.cost} (Rwf)</Label><Input type="number" value={form.costPrice} onChange={e => setForm(f => ({ ...f, costPrice: e.target.value }))} /></div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1"><Label>{t.settings.categories}</Label>
@@ -459,7 +459,7 @@ function ToppingLinkDialog({
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       {g.toppings.map(t => (
                         <span key={t.id} className="inline-flex text-[11px] bg-white border border-gray-200 rounded-md px-2 py-0.5 text-gray-500">
-                          {t.name}{t.price > 0 ? <span className="text-gray-400 ml-1">+{t.price.toLocaleString("en-US")}đ</span> : null}
+                          {t.name}{t.price > 0 ? <span className="text-gray-400 ml-1">+{t.price.toLocaleString("en-US")} Rwf</span> : null}
                         </span>
                       ))}
                     </div>

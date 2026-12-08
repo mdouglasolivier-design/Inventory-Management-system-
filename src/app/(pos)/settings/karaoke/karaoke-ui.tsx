@@ -102,7 +102,7 @@ export function KaraokePricingManager({ pricings, areas, createKP, updateKP, del
                   </div>
                   <div>
                     <span className="text-xs text-muted-foreground">{t.settings.pricePerUnit.replace("{unit}", t.settings.timeUnits[kp.timeUnit as keyof typeof t.settings.timeUnits] || "?")}</span>
-                    <p className="font-bold text-amber-600 mt-0.5">{fmt(kp.pricePerHour)}đ</p>
+                    <p className="font-bold text-amber-600 mt-0.5">{fmt(kp.pricePerHour)} Rwf</p>
                   </div>
                   <div>
                     <span className="text-xs text-muted-foreground">{t.settings.minLabel}</span>
@@ -167,7 +167,7 @@ export function KaraokePricingManager({ pricings, areas, createKP, updateKP, del
                 </Select>
               </div>
               <div className="space-y-1">
-                <Label>{t.settings.pricePerUnit.replace("{unit}", t.settings.timeUnits[form.timeUnit as keyof typeof t.settings.timeUnits] || "?")} (₫)</Label>
+                <Label>{t.settings.pricePerUnit.replace("{unit}", t.settings.timeUnits[form.timeUnit as keyof typeof t.settings.timeUnits] || "?")} (Rwf)</Label>
                 <Input type="number" value={form.pricePerHour} onChange={e => setForm(f => ({ ...f, pricePerHour: e.target.value }))} />
               </div>
             </div>

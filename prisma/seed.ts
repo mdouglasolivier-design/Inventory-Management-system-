@@ -1,14 +1,79 @@
-import { PrismaClient } from "@prisma/client";
-import { PrismaLibSql } from "@prisma/adapter-libsql";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../src/generated/prisma/client";
 import { hash } from "bcryptjs";
 
-const db = new PrismaClient({ adapter: new PrismaLibSql({ url: process.env.DATABASE_URL || "file:./prisma/dev.db" }) });
+function getConnectionString() {
+  const value = process.env.DATABASE_URL;
+  if (!value) {
+    throw new Error("DATABASE_URL must be set before seeding.");
+  }
+  return value;
+}
+
+const connectionString = getConnectionString();
+const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+
+async function seedInitialProductionAdmin() {
+  const username = process.env.INITIAL_ADMIN_USERNAME;
+  const password = process.env.INITIAL_ADMIN_PASSWORD;
+
+  if (!username || !password || password.length < 16) {
+    throw new Error("Production seeding requires INITIAL_ADMIN_USERNAME and an INITIAL_ADMIN_PASSWORD of at least 16 characters.");
+  }
+
+  if (await db.user.count() > 0) {
+    console.info("Production database already has users; no initial admin was created.");
+    return;
+  }
+
+  const adminRole = await db.role.upsert({
+    where: { name: "Admin" },
+    update: {},
+    create: { name: "Admin", permissions: JSON.stringify(["*"]), scopes: JSON.stringify(["*"]) },
+  });
+
+  await db.user.create({
+    data: {
+      username,
+      password: await hash(password, 12),
+      name: process.env.INITIAL_ADMIN_NAME || "Administrator",
+      roleId: adminRole.id,
+    },
+  });
+  console.info("Created the initial production administrator.");
+}
 
 async function main() {
+  if (process.env.NODE_ENV === "production") {
+    await seedInitialProductionAdmin();
+    return;
+  }
+
+  if (process.env.SEED_DEMO_DATA !== "true") {
+    throw new Error("Demo seeding is disabled by default. Set SEED_DEMO_DATA=true to seed development data.");
+  }
+
+  const databaseHost = new URL(connectionString).hostname.toLowerCase();
+  const isLocalDatabase = ["localhost", "127.0.0.1", "::1"].includes(databaseHost);
+  if (!isLocalDatabase && process.env.ALLOW_REMOTE_DEMO_SEED !== "true") {
+    throw new Error("Demo seeding is restricted to local PostgreSQL by default. Set ALLOW_REMOTE_DEMO_SEED=true only for a verified non-production database.");
+  }
+
   console.log("🌱 Seeding POS F&B...\n");
 
   // ========== CURRENCIES ==========
-  await db.currency.upsert({ where: { code: "VND" }, update: {}, create: { code: "VND", name: "Việt Nam Đồng", symbol: "₫", rate: 1, isDefault: true, sortOrder: 1 } });
+  if (!(await db.currency.findUnique({ where: { code: "RWF" }, select: { id: true } }))) {
+    await db.currency.updateMany({
+      where: { code: "VND" },
+      data: { code: "RWF", name: "Rwandan Franc", symbol: "Rwf", rate: 1, isDefault: true, sortOrder: 1 },
+    });
+  }
+  await db.currency.updateMany({ where: { isDefault: true }, data: { isDefault: false } });
+  await db.currency.upsert({
+    where: { code: "RWF" },
+    update: { name: "Rwandan Franc", symbol: "Rwf", rate: 1, isDefault: true, sortOrder: 1 },
+    create: { code: "RWF", name: "Rwandan Franc", symbol: "Rwf", rate: 1, isDefault: true, sortOrder: 1 },
+  });
   await db.currency.upsert({ where: { code: "USD" }, update: {}, create: { code: "USD", name: "US Dollar", symbol: "$", rate: 0.000042, isDefault: false, sortOrder: 2 } });
   await db.currency.upsert({ where: { code: "EUR" }, update: {}, create: { code: "EUR", name: "Euro", symbol: "€", rate: 0.000038, isDefault: false, sortOrder: 3 } });
   console.log("✅ Currencies");
@@ -28,7 +93,7 @@ async function main() {
   console.log("✅ Users (admin, cashier1, waiter1 / admin123)");
 
   // ========== GENERAL CONFIG ==========
-  await db.generalConfig.upsert({ where: { id: "default" }, update: {}, create: { restaurantName: "Nhà Hàng Mập", address: "123 Nguyễn Huệ, Q.1, TP.HCM", phone: "0901234567", currencyCode: "VND" } });
+  await db.generalConfig.upsert({ where: { id: "default" }, update: { currencyCode: "RWF" }, create: { restaurantName: "Nhà Hàng Mập", address: "123 Nguyễn Huệ, Q.1, TP.HCM", phone: "0901234567", currencyCode: "RWF" } });
   console.log("✅ Config");
 
   // ========== VAT ==========

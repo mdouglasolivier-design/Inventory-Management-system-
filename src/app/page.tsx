@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, Boxes, ChefHat, Check, ClipboardList, CookingPot, PackageCheck, Play, ShoppingCart, Store, Truck } from "lucide-react";
+import { ArrowRight, BarChart3, Boxes, ChefHat, Check, ClipboardList, CookingPot, PackageCheck, Play, ShoppingCart, Store, Truck, type LucideIcon } from "lucide-react";
 
-const modules = [
+const modules: [LucideIcon, string, string][] = [
   [Store, "Point of Sale", "Take orders and manage tables from one fast workspace."],
   [Boxes, "Inventory control", "Track ingredients, stock movements and low-stock items."],
   [ChefHat, "Recipe management", "Connect menu items to the ingredients they consume."],

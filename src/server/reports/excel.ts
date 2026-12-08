@@ -100,12 +100,12 @@ export async function exportInvoicesToExcel(invoices: InvoiceReport["orders"], s
   addSection(ws, "📊 OVERVIEW", row, 1); row++;
   const summaryData = [
     ["Total Orders:", summary.totalOrders],
-    ["Total Revenue:", `${fmt(summary.totalRevenue)}đ`],
-    ["Total Subtotal:", `${fmt(summary.totalSubtotal)}đ`],
-    ["Total VAT:", `${fmt(summary.totalVat)}đ`],
-    ["Total Excise Tax:", `${fmt(summary.totalExciseTax)}đ`],
-    ["Total Discount:", `${fmt(summary.totalDiscount)}đ`],
-    ["Total Service Charge:", `${fmt(summary.totalServiceCharge)}đ`],
+    ["Total Revenue:", `${fmt(summary.totalRevenue)} Rwf`],
+    ["Total Subtotal:", `${fmt(summary.totalSubtotal)} Rwf`],
+    ["Total VAT:", `${fmt(summary.totalVat)} Rwf`],
+    ["Total Excise Tax:", `${fmt(summary.totalExciseTax)} Rwf`],
+    ["Total Discount:", `${fmt(summary.totalDiscount)} Rwf`],
+    ["Total Service Charge:", `${fmt(summary.totalServiceCharge)} Rwf`],
   ];
   summaryData.forEach(([k, v]) => {
     ws.getCell(row, 1).value = k;
@@ -161,7 +161,7 @@ export async function exportSoldItemsToExcel(items: SoldItemsReport["items"], by
   const summaryData = [
     ["Total Lines Sold:", summary.totalItems],
     ["Total Quantity:", summary.totalQuantity],
-    ["Total Revenue:", `${fmt(summary.totalRevenue)}đ`],
+    ["Total Revenue:", `${fmt(summary.totalRevenue)} Rwf`],
   ];
   summaryData.forEach(([k, v]) => { ws.getCell(row, 1).value = k; ws.getCell(row, 1).font = { bold: true, size: 10 }; ws.getCell(row, 2).value = v; ws.getCell(row, 2).font = AMOUNT_FONT; row++; });
   row++;
@@ -208,15 +208,15 @@ export async function exportRevenueToExcel(days: RevenueReport["days"], summary:
   addSection(ws, "📊 OVERVIEW", row, 1); row++;
   const summaryData = [
     ["Total Orders:", summary.totalOrders],
-    ["Total Sales Revenue:", `${fmt(summary.totalRevenue)}đ`],
-    ["Total Subtotal:", `${fmt(summary.totalSubtotal)}đ`],
-    ["Total VAT:", `${fmt(summary.totalVat)}đ`],
-    ["Total Excise Tax:", `${fmt(summary.totalExciseTax)}đ`],
-    ["Total Discount:", `${fmt(summary.totalDiscount)}đ`],
-    ["Total Service Charge:", `${fmt(summary.totalServiceCharge)}đ`],
-    ["Total Other Income:", `${fmt(summary.totalOtherIncome)}đ`],
-    ["Total Expenses:", `${fmt(summary.totalExpenses)}đ`],
-    ["Profit:", `${fmt(summary.profit)}đ`],
+    ["Total Sales Revenue:", `${fmt(summary.totalRevenue)} Rwf`],
+    ["Total Subtotal:", `${fmt(summary.totalSubtotal)} Rwf`],
+    ["Total VAT:", `${fmt(summary.totalVat)} Rwf`],
+    ["Total Excise Tax:", `${fmt(summary.totalExciseTax)} Rwf`],
+    ["Total Discount:", `${fmt(summary.totalDiscount)} Rwf`],
+    ["Total Service Charge:", `${fmt(summary.totalServiceCharge)} Rwf`],
+    ["Total Other Income:", `${fmt(summary.totalOtherIncome)} Rwf`],
+    ["Total Expenses:", `${fmt(summary.totalExpenses)} Rwf`],
+    ["Profit:", `${fmt(summary.profit)} Rwf`],
   ];
   summaryData.forEach(([k, v]) => { ws.getCell(row, 1).value = k; ws.getCell(row, 1).font = { bold: true, size: 10 }; ws.getCell(row, 2).value = v; ws.getCell(row, 2).font = AMOUNT_FONT; row++; });
   row++;
@@ -227,7 +227,7 @@ export async function exportRevenueToExcel(days: RevenueReport["days"], summary:
     Object.entries(summary.byPaymentMethod).forEach(([method, amount]) => {
       ws.getCell(row, 1).value = method;
       ws.getCell(row, 1).font = { bold: true, size: 10 };
-      ws.getCell(row, 2).value = `${fmt(amount as number)}đ`;
+      ws.getCell(row, 2).value = `${fmt(amount as number)} Rwf`;
       ws.getCell(row, 2).font = AMOUNT_FONT;
       row++;
     });
@@ -253,7 +253,7 @@ export async function exportRevenueToExcel(days: RevenueReport["days"], summary:
     Object.entries(expensesByCategory).forEach(([cat, amount]) => {
       ws.getCell(row, 1).value = cat;
       ws.getCell(row, 1).font = { bold: true, size: 10 };
-      ws.getCell(row, 2).value = `${fmt(amount as number)}đ`;
+      ws.getCell(row, 2).value = `${fmt(amount as number)} Rwf`;
       ws.getCell(row, 2).font = AMOUNT_FONT;
       row++;
     });
@@ -279,7 +279,7 @@ export async function exportIngredientsToExcel(stockIns: IngredientReport["stock
   const inSummary = [
     ["Total Stock Ins:", stockInSummary.totalStockIns],
     ["Total Items In:", stockInSummary.totalItems],
-    ["Total Stock In Value:", `${fmt(stockInSummary.totalAmount)}đ`],
+    ["Total Stock In Value:", `${fmt(stockInSummary.totalAmount)} Rwf`],
   ];
   inSummary.forEach(([k, v]) => { ws.getCell(row, 1).value = k; ws.getCell(row, 1).font = { bold: true, size: 10 }; ws.getCell(row, 2).value = v; ws.getCell(row, 2).font = AMOUNT_FONT; row++; });
   row++;
@@ -288,7 +288,7 @@ export async function exportIngredientsToExcel(stockIns: IngredientReport["stock
   const outSummary = [
     ["Total Stock Outs:", stockOutSummary.totalStockOuts],
     ["Total Qty Out:", stockOutSummary.totalQuantity],
-    ["FIFO Cost Out:", `${fmt(stockOutSummary.totalCost || 0)}đ`],
+    ["FIFO Cost Out:", `${fmt(stockOutSummary.totalCost || 0)} Rwf`],
   ];
   outSummary.forEach(([k, v]) => { ws.getCell(row, 1).value = k; ws.getCell(row, 1).font = { bold: true, size: 10 }; ws.getCell(row, 2).value = v; ws.getCell(row, 2).font = AMOUNT_FONT; row++; });
   row++;
@@ -375,7 +375,7 @@ export async function exportWarehouseToExcel(ingredients: WarehouseReport["ingre
   addSection(ws, "📊 WAREHOUSE OVERVIEW", row, 1); row++;
   const summaryData = [
     ["Total Ingredients:", summary.totalIngredients],
-    ["Total Stock Value:", `${fmt(summary.totalStockValue)}đ`],
+    ["Total Stock Value:", `${fmt(summary.totalStockValue)} Rwf`],
     ["Total Products:", summary.totalProducts],
     ["Total Categories:", summary.totalCategories],
     ["Total Suppliers:", summary.totalSuppliers],

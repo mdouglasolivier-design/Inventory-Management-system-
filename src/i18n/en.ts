@@ -186,7 +186,7 @@ export const en = {
     "noToppingGroups": "No topping groups yet. Go to Toppings to create.",
     "linkedToppingBadge": "Assigned",
     "optionsFor": "Options for:",
-    "extraPrice": "Extra Price (đ, 0 = free)",
+    "extraPrice": "Extra Price (Rwf, 0 = free)",
     "appliesTo": "Applies To",
     "allCategoriesItems": "All Categories",
     "allItemsAssigned": "All items in this category are assigned",
@@ -386,7 +386,7 @@ export const en = {
     "minLabel": "Minimum",
     "discountType": {
       "PERCENTAGE": "% — Percentage",
-      "FIXED": "đ — Fixed Amount",
+      "FIXED": "Rwf — Fixed Amount",
       "BUY_X_GET_Y": "Buy X Get Y"
     },
     "discountScope": {
@@ -398,8 +398,8 @@ export const en = {
     "scType": {
       "SERVICE_FEE": "Service Fee — %",
       "PERCENTAGE": "% — Percentage",
-      "FIXED": "đ — Fixed Amount",
-      "PER_GUEST": "đ/guest — Per Person"
+      "FIXED": "Rwf — Fixed Amount",
+      "PER_GUEST": "Rwf/guest — Per Person"
     },
     "scScope": {
       "ALL": "All",
@@ -678,7 +678,7 @@ export const en = {
     "error": "Error!",
     "saving": "Saving...",
     "mm": "mm",
-    "d": "đ",
+    "d": "Rwf",
     "startTime": "Start Time",
     "endTime": "End Time",
     "taxRate": "Tax Rate (%)"

@@ -326,12 +326,22 @@ export async function deletePaymentMethod(id: string) {
 
 // ============ System Modules ============
 export async function getSystemModules() {
-  return db.systemModule.findMany();
+  try {
+    return await db.systemModule.findMany();
+  } catch (error) {
+    console.error("Unable to load system modules:", error);
+    return [];
+  }
 }
 
 export async function isSystemModuleEnabled(name: string) {
-  const systemModule = await db.systemModule.findUnique({ where: { name } });
-  return systemModule?.enabled ?? false;
+  try {
+    const systemModule = await db.systemModule.findUnique({ where: { name } });
+    return systemModule?.enabled ?? false;
+  } catch (error) {
+    console.error("Unable to check system module:", error);
+    return false;
+  }
 }
 
 export async function toggleModule(id: string, enabled: boolean) {

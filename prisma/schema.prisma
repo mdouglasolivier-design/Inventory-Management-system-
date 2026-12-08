@@ -1,9 +1,10 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 // ============ AUTH ============
@@ -47,7 +48,7 @@ model GeneralConfig {
   taxCode        String?
   taxMode        String   @default("EXCLUSIVE") // INCLUSIVE | EXCLUSIVE
   logoUrl        String?
-  currencyCode   String   @default("VND")
+  currencyCode   String   @default("RWF")
   timezone       String   @default("Asia/Ho_Chi_Minh")
   dateFormat     String   @default("dd/MM/yyyy")
   updatedAt      DateTime @updatedAt
@@ -57,10 +58,10 @@ model GeneralConfig {
 
 model Currency {
   id        String   @id @default(cuid())
-  code      String   @unique  // VND, USD, EUR...
-  name      String             // Việt Nam Đồng, US Dollar...
-  symbol    String             // ₫, $, €...
-  rate      Float    @default(1) // Tỷ giá quy đổi (với tiền tệ chính)
+  code      String   @unique  // RWF, USD, EUR...
+  name      String             // Rwandan Franc, US Dollar...
+  symbol    String             // Rwf, $, €...
+  rate      Float    @default(1) // Exchange rate relative to the default currency.
   isDefault Boolean  @default(false)
   sortOrder Int      @default(0)
   createdAt DateTime @default(now())

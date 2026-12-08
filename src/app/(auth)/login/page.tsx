@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { signIn } from "next-auth/react";
 import { toast } from "sonner";
 import Image from "next/image";
+import Link from "next/link";
 import { useI18n } from "@/i18n/context";
 
 export default function LoginPage() {
@@ -80,6 +81,12 @@ export default function LoginPage() {
             >
               {pending ? t.login.loggingIn : t.login.login}
             </button>
+            <p className="text-center text-sm text-gray-500">
+              Don&apos;t have an account?{" "}
+              <Link href="/signup" className="font-semibold text-amber-600 hover:text-amber-700">
+                Create one
+              </Link>
+            </p>
           </form>
 
           <p className="text-center text-xs text-gray-400 mt-6">

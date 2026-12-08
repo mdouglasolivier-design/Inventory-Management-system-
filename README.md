@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/version-1.2.0-blue" alt="Version 1.2.0" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
   <img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/Prisma-SQLite-blue" alt="Prisma + SQLite" />
+  <img src="https://img.shields.io/badge/Prisma-Neon%20PostgreSQL-blue" alt="Prisma + Neon PostgreSQL" />
   <img src="https://img.shields.io/badge/language-English%20only-orange" alt="English only" />
 </p>
 
@@ -88,7 +88,7 @@ POS-F&B is a **complete restaurant management system** built with Next.js. It ha
 |-------|-----------|
 | **Framework** | [Next.js 16](https://nextjs.org/) (App Router, Turbopack) |
 | **Language** | TypeScript |
-| **Database** | SQLite via [Prisma](https://www.prisma.io/) |
+| **Database** | Neon PostgreSQL via Prisma 7 and the PostgreSQL driver adapter |
 | **Auth** | [NextAuth.js](https://next-auth.js.org/) v5 (Credentials) |
 | **UI** | [shadcn/ui](https://ui.shadcn.com/) + Tailwind CSS |
 | **Icons** | [Lucide](https://lucide.dev/) |
@@ -115,18 +115,65 @@ npm install
 ```
 
 ### 2. Environment Setup
-```bash
-cp .env.example .env.local
+```powershell
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 # Edit .env.local with your values:
-#   AUTH_SECRET = any random string (openssl rand -base64 32)
-#   AUTH_URL   = http://localhost:3000
+#   DATABASE_URL          = Neon pooled PostgreSQL connection string
+#   DATABASE_URL_UNPOOLED = Neon direct PostgreSQL connection string
+#   AUTH_SECRET           = secure random string (openssl rand -base64 32)
+#   AUTH_URL              = http://localhost:3000
 ```
+
+### Local PostgreSQL with Docker
+Copy `docker/postgres.env.example` to `docker/postgres.env` (the latter is Git-ignored), set a
+local-only password, then start PostgreSQL and point the current PowerShell session at it:
+```powershell
+if (-not (Test-Path docker\postgres.env)) { Copy-Item docker\postgres.env.example docker\postgres.env }
+notepad docker\postgres.env
+docker compose up -d
+. .\scripts\use-docker-db.ps1
+```
+The database is published only on localhost and persists in a named Docker volume.
+`docker compose down` stops it without deleting data; avoid `docker compose down -v` unless you
+intend to remove that volume.
 
 ### 3. Database Setup
 ```bash
-npx prisma migrate dev --name init
-npx prisma db seed   # Creates default admin account + sample data
+npm run db:generate
+npx prisma migrate deploy
 ```
+
+Use the Docker database above for local development. Keep the Neon pooled/direct URLs in
+`.env.local` or your deployment environment for production; the PowerShell helper overrides
+them only in the current shell.
+To copy local SQLite records into Docker instead of Neon, first change any built-in `admin123`
+passwords in the source app, then run:
+```powershell
+npm run db:copy-sqlite -- "--confirm-target=$env:COPY_TARGET_DATABASE/$env:COPY_TARGET_ROLE"
+```
+
+For an empty development database, demo data is opt-in:
+```powershell
+$env:SEED_DEMO_DATA = "true"
+npm run db:seed
+```
+It is restricted to local PostgreSQL unless `ALLOW_REMOTE_DEMO_SEED=true` is explicitly set
+for a verified non-production database.
+
+In production, `npm run db:seed` creates only the first administrator and requires
+`INITIAL_ADMIN_USERNAME` and a unique `INITIAL_ADMIN_PASSWORD` with at least 16 characters.
+It never creates the development demo accounts or their default passwords.
+
+To copy existing local SQLite records, first deploy the PostgreSQL baseline to a verified,
+empty Neon database. Then set `DATABASE_URL_UNPOOLED` to its direct connection string and run:
+```powershell
+npm run db:copy-sqlite -- --confirm-target=restaurant_db/neondb_owner
+```
+The utility reads (but does not alter) `prisma/dev.db`, verifies the configured database and
+role, refuses a non-empty PostgreSQL target, and copies records while preserving IDs and
+foreign-key order. It also refuses to copy the built-in `admin123` demo password; change
+demo-account passwords in the local app first. You can override the source path with
+`$env:SQLITE_DATABASE_URL = "file:./path.db"`.
 
 ### 4. Run
 ```bash
@@ -135,13 +182,16 @@ npm run dev           # Development (Turbopack)
 npm run build && npm start   # Production
 ```
 
-Open **http://localhost:3000** — default login: `admin` / `admin123`
+Open **http://localhost:3000** and sign in with the administrator account you provisioned.
 
 ---
 
 ## 🚢 Production Deployment
 
 ```bash
+# Apply reviewed migrations using the direct/unpooled database URL
+npx prisma migrate deploy
+
 # Build
 npm run build
 
@@ -151,6 +201,12 @@ pm2 save
 ```
 
 For HTTPS, use a reverse proxy (nginx, Caddy, Cloudflare Tunnel).
+
+### Vercel
+- Set `DATABASE_URL` to Neon’s pooled connection string and `DATABASE_URL_UNPOOLED` to its direct connection string.
+- Set `AUTH_SECRET` and `AUTH_URL` for each Vercel environment.
+- Deploy reviewed migrations separately with `npx prisma migrate deploy`; do not run schema pushes during builds.
+- Keep the Vercel build command as `npm run build`, which generates Prisma Client before building Next.js.
 
 ### Printer Setup
 - **Local network**: Set printer mode to "Server" → enter IP & port of your thermal printer
@@ -165,7 +221,8 @@ pos-fnb/
 ├── prisma/
 │   ├── schema.prisma        # Database schema (40+ models)
 │   ├── seed.ts              # Seed data (sample menu, accounts)
-│   └── migrations/
+│   ├── migrations/          # PostgreSQL baseline and future migrations
+│   └── migrations-sqlite-archive/ # Preserved legacy SQLite migrations
 ├── src/
 │   ├── app/
 │   │   ├── (auth)/login/    # Login page

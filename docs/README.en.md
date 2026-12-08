@@ -16,13 +16,13 @@
 ## 1. Getting Started
 
 ### Login
-Open your browser → go to app URL → enter username & password → pick a language.
+Open your browser → go to app URL → enter your username and password.
 
-Default credentials: `admin` / `admin123`
+There are no default production credentials. Use the administrator account provisioned by your deployment.
 
 ### Main Interface
 - **Left sidebar**: modules (Dashboard, Sales, Inventory, Cash, Reports, Settings)
-- **Header**: Language Switcher, Logout
+- **Header**: account controls and Logout
 - **Dashboard**: revenue stats, order count, active tables, top seller, activity timeline
 
 ---
@@ -182,28 +182,26 @@ Every report tab has **Export Excel** → downloads .xlsx file
 
 ## 8. Multi-Language
 
-- Switch language from header dropdown or login page
-- Supported: 🇻🇳 Vietnamese | 🇬🇧 English | 🇨🇳 Chinese | 🇰🇷 Korean | 🇯🇵 Japanese
-- Language saved in localStorage, persists across refreshes
+The application interface is English-only.
 
 ---
 
 ## 9. FAQ
 
 **Q: Forgot admin password?**  
-A: Access SQLite database → User table → reset password hash (or re-seed database)
+A: Ask an administrator to reset your account. Database administration uses the configured PostgreSQL database.
 
 **Q: Printer not working?**  
 A: Check: (1) Printer is on, (2) Same network as server (Server mode), (3) Correct IP & Port, (4) Paper width matches
 
-**Q: Change currency from VND to USD?**  
-A: Modify `Intl.NumberFormat("vi-VN")` in code or add currency setting to Settings
+**Q: Change the default currency from RWF?**
+A: Open Settings → Currencies and select the desired default currency.
 
 **Q: Add a new language?**  
 A: Copy `src/i18n/vi.ts` → translate values → register in `src/i18n/dictionaries.ts` → add to `index.ts`
 
 **Q: Backup data?**  
-A: Copy `prisma/dev.db` (SQLite file). For production, migrate to PostgreSQL.
+A: Use Neon’s backup/restore features or a PostgreSQL dump. The local SQLite database is retained only as a migration source.
 
 ---
 
